@@ -33,11 +33,11 @@ jobs:
       (github.event_name == 'workflow_dispatch' || github.event.schedule == '0 6 * * 1')
 
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
 
-      - uses: actions/setup-go@v7
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
         with:
           go-version: "1.27.4"
           cache: true
@@ -99,11 +99,11 @@ jobs:
       github.event_name == 'schedule' && github.event.schedule == '0 5 * * *'
 
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
 
-      - uses: actions/setup-go@v7
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
         with:
           go-version: "1.27.4"
           cache: true
@@ -139,7 +139,7 @@ jobs:
     if: github.repository == 'tamtom/play-console-cli' && github.event_name == 'workflow_dispatch'
 
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
 
@@ -155,13 +155,13 @@ jobs:
             echo "enabled=true" >> "$GITHUB_OUTPUT"
           fi
 
-      - uses: actions/setup-go@v7
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
         if: steps.gate.outputs.enabled == 'true'
         with:
           go-version: "1.27.4"
           cache: true
 
-      - uses: actions/setup-java@v6
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
         if: steps.gate.outputs.enabled == 'true'
         with:
           distribution: temurin
